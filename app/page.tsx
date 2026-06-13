@@ -1,11 +1,9 @@
-"use client";
-
-import { signIn } from "next-auth/react";
+import LoginButton from "./components/common/login_button";
 
 export default function Home() {
   return (
-    <div className="w-screen h-screen flex items-center justify-center text-black bg-white">
-      <button onClick={() => signIn("google")}>Login with Google</button>
+    <div className="w-screen h-screen flex flex-col items-center justify-center text-black bg-white">
+      <LoginButton />
     </div>
   );
 }

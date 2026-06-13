@@ -11,18 +11,23 @@ const handler = NextAuth({
   ],
 
   callbacks: {
-    async signIn({ user, account }) {
-      try {
-        await createUser({
-          googleId: account?.providerAccountId!,
-          email: user?.email!,
-          name: user?.name,
+    async jwt({ token, user, account }) {
+      if (account && user) {
+        const res = await createUser({
+          googleId: account.providerAccountId,
+          email: user.email!,
+          name: user.name,
         });
-        return true;
-      } catch (err) {
-        console.log("Error Creating User: ", err);
-        return false;
+
+        token.accessToken = res.data.data.token;
       }
+
+      return token;
+    },
+
+    async session({ session, token }) {
+      session.accessToken = token.accessToken as string;
+      return session;
     },
   },
 });
